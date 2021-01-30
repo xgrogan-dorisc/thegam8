@@ -30,7 +30,7 @@
     "imgix-core-js": "2.3.2",
     "node-fetch": "2.6.1",
     "graphql-request": "3.2.0",
-    "sourcecred": "0.7.4"
+    "sourcecred": "0.7.6"
   },
   "devDependencies": {
     "@types/express": "4.17.9",
