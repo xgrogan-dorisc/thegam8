@@ -14,10 +14,17 @@ export const getStaticProps = async () => ({
 export type DefaultSetupProps = InferGetStaticPropsType<typeof getStaticProps>;
 
 const AvailabilitySetup: React.FC<DefaultSetupProps> = () => {
-  const { user } = useUser({ redirectTo: '/' });
+  const { user } = useUser();
   const [availability, setAvailability] = useState<string>(
     user?.player?.availability_hours?.toString() || '',
   );
+
+  if (user?.player) {
+    const { player } = user;
+    if (player.availability_hours && !availability) {
+      setAvailability(player.availability_hours.toString());
+    }
+  }
 
   return (
     <SetupContextProvider>

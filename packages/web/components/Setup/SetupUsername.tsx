@@ -15,7 +15,7 @@ export const SetupUsername: React.FC<SetupUsernameProps> = ({
   setUsername,
 }) => {
   const { onNextPress, nextButtonLabel } = useSetupFlow();
-  const { user } = useUser({ redirectTo: '/' });
+  const { user } = useUser();
   const toast = useToast();
 
   const [updateUsernameRes, updateUsername] = useUpdatePlayerUsernameMutation();
