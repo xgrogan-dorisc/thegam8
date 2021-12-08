@@ -18,12 +18,12 @@ const ForumPage: React.FC = () => {
   return (
     <PageContainer p={0} position="fixed">
       <HeadComponent
-        title={`Events`}
+        title={`Forum`}
         description={descriptions.forum}
         url="https://forum.metagame.wtf/"
       />
       <iframe
-        title="MetaWiki"
+        title="Forum"
         src="https://forum.metagame.wtf/"
         style={{
           height: window.innerHeight - megamenuHeight,
