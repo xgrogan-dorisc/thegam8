@@ -1,4 +1,4 @@
-import { Flex, MetaHeading, useToast } from '@metafam/ds';
+import { Flex, LoadingState, MetaHeading, useToast } from '@metafam/ds';
 import { FlexContainer, PageContainer } from 'components/Container';
 import { EditGuildFormInputs, GuildForm } from 'components/Guild/GuildForm';
 import {
@@ -9,28 +9,31 @@ import {
 } from 'graphql/autogen/types';
 import { getGuild } from 'graphql/queries/guild';
 import { useRouter } from 'next/router';
+import Page404 from 'pages/404';
 import React, { useEffect, useState } from 'react';
 import useSWR from 'swr';
 
 const SetupGuild: React.FC = () => {
   const router = useRouter();
 
-  const [guild, setGuild] = useState<GuildFragment | undefined>();
+  const [guild, setGuild] = useState<GuildFragment | null>();
   const [updateGuildState, updateGuild] = useUpdateGuildMutation();
   const toast = useToast();
 
   const guildName = router.query.guildname as string;
 
-  const { data } = useSWR(guildName, getGuild);
+  const { data, isValidating } = useSWR(guildName, getGuild);
 
   useEffect(() => {
-    if (data != null) {
-      setGuild(data);
-    }
+    setGuild(data);
   }, [data, guildName]);
 
+  if (isValidating || data === undefined) {
+    return <LoadingState />;
+  }
+
   if (guild == null) {
-    return <></>;
+    return <Page404 />;
   }
 
   const onSubmit = async (editGuildFormInputs: EditGuildFormInputs) => {
@@ -61,7 +64,7 @@ const SetupGuild: React.FC = () => {
         duration: 5000,
       });
       setTimeout(() => {
-        router.push('/');
+        router.push('/dashboard');
       }, 5000);
     } else {
       toast({
