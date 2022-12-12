@@ -15,7 +15,7 @@ import { PageContainer } from 'components/Container';
 import { HeadComponent } from 'components/Seo';
 import { SquareImage } from 'components/SquareImage';
 import React from 'react';
-import { Difficulty, QuestChainDetails, Time } from 'utils/questChains';
+import { Difficulty, QuestChainRolesDetails, Time } from 'utils/questChains';
 
 const QuestsDashboard: React.FC = () => (
   <PageContainer>
@@ -32,8 +32,8 @@ const QuestsDashboard: React.FC = () => (
       gap={{ base: 4, lg: 6, xl: 8 }}
       pb={24}
     >
-      {Object.entries(QuestChainDetails).map(
-        ([path, { title, description, icon, difficulty, time }]) => (
+      {Object.entries(QuestChainRolesDetails).map(
+        ([path, { title, description, image, difficulty, time }]) => (
           <Card
             key={title}
             {...{
@@ -42,7 +42,7 @@ const QuestsDashboard: React.FC = () => (
               difficulty,
               time,
               link: `/play/paths/${path}`,
-              icon,
+              image,
               color: '#AB7C94',
             }}
           />
@@ -56,7 +56,7 @@ type CardProps = {
   title: string;
   description: string;
   link: string;
-  icon: string;
+  image: string;
   difficulty: string;
   time: string;
 };
@@ -65,7 +65,7 @@ const Card: React.FC<CardProps> = ({
   title,
   description,
   link,
-  icon,
+  image,
   difficulty,
   time,
 }) => {
@@ -103,7 +103,7 @@ const Card: React.FC<CardProps> = ({
     <Link role="group" _hover={{ textDecoration: 'none' }} href={link}>
       <MetaTile height="full" width="full">
         <MetaTileHeader>
-          <SquareImage src={icon} />
+          <SquareImage src={image} />
           <Flex px={3} w="full" pos="absolute" bottom={-6} zIndex={1}>
             <Heading
               size="lg"
