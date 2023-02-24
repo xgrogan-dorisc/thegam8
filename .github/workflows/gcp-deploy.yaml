@@ -1,4 +1,4 @@
-name: Deploy Preview to Cloud Run
+name: Deploy ComposeDB to Cloud Run
 
 on:
   workflow_dispatch:
@@ -241,7 +241,7 @@ jobs:
   build-backend:
     name: Build Backend Container Image
     runs-on: ubuntu-latest
-    needs: [env, delete-backend, undeploy-backend]
+    needs: [env]
 
     steps:
       - name: "Checkout: ${{github.event.pull_request.head.label}}"
@@ -272,7 +272,7 @@ jobs:
   deploy-backend:
     name: Deploy Backend
     runs-on: ubuntu-latest
-    needs: [env, create-db, build-backend]
+    needs: [env, build-backend]
 
     steps:
       - name: Set Up gcloud CLI
@@ -347,7 +347,7 @@ jobs:
   build-hasura:
     name: Build Hasura Container Image
     runs-on: ubuntu-latest
-    needs: [env, delete-hasura, undeploy-hasura]
+    needs: [env]
 
     steps:
       - name: "Checkout: ${{github.event.pull_request.head.label}}"
@@ -450,7 +450,7 @@ jobs:
   build-frontend:
     name: Build Frontend Container Image
     runs-on: ubuntu-latest
-    needs: [env, delete-frontend, undeploy-frontend, deploy-hasura, seed-db]
+    needs: [env, deploy-hasura]
 
     steps:
       - name: "Checkout: ${{github.event.pull_request.head.label}}"
