@@ -14,6 +14,6 @@ export const QuestDetailsImage: React.FC<Props> = ({ src }) => (
       xl: 2 / 1,
     }}
   >
-    <Image src={src} alt="" fit="cover" />
+    <Image src={src} alt="" borderRadius={10} fit="cover" />
   </AspectRatio>
 );
